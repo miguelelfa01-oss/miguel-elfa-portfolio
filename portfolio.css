@@ -271,6 +271,10 @@ body.quote-entering .opening-line>span,body.quote-entering .opening>div>p,body.q
 .quote-entry .quote-complete{animation:none!important}}
 .quote-entry .quote-echoes{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none}
 .quote-entry .quote-edge{position:absolute;top:50%;width:.9em;height:1.1em;font:500 clamp(200px,37vw,530px)/1.1 'Noto Serif JP',serif;transform:translateY(-50%)}
+.quote-entry .quote-edge.left{left:-.42em}
+.quote-entry .quote-edge.right{right:-.42em}
+.quote-entry .quote-edge.right span{animation-name:quote-edge-right}
+@keyframes quote-edge-right{0%{opacity:0;transform:translateX(25px) scale(1.08)}35%{opacity:.2}100%{opacity:0;transform:translateX(-20px) scale(1)}}
 .quote-entry .quote-edge span{position:absolute;inset:0;color:transparent;-webkit-text-stroke:1px var(--blue);opacity:0;animation:quote-edge-beat .5s calc(var(--i)*.19s) ease-out both}
 .quote-entry .quote-japanese,.quote-entry .quote-meaning{position:relative;z-index:1}
 .quote-entry .quote-signature{z-index:2;animation:quote-signature-arrive .45s 1.35s cubic-bezier(.16,1,.3,1) both}
