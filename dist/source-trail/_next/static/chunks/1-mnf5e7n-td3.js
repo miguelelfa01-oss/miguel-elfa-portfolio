@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,71224,a=>{a.q("/source-trail/_next/static/media/icon.27m-eu5sc8t0x.png")}]);
