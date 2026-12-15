@@ -707,3 +707,4 @@ html[data-project-gallery=horizontal] .project-media img{max-height:min(42svh,36
 
 /* Lenis owns smoothing while active; native fallback retains its existing behavior. */
 html.lenis{scroll-behavior:auto!important}
+.quote-entry.is-paused *{animation-play-state:paused!important}
