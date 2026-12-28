@@ -5,20 +5,20 @@
  const canvas=document.createElement('canvas');canvas.setAttribute('aria-hidden','true');figure.append(canvas);
  const ctx=canvas.getContext('2d'),sample=document.createElement('canvas'),pen=sample.getContext('2d',{willReadFrequently:true});if(!ctx||!pen)return;
  let pixels=[],step=1,width=0,height=0,frame=0,pointer=null,visible=false,touchFrames=0;
- function render(){ctx.clearRect(0,0,width,height);for(const p of pixels){ctx.fillStyle=p.color;ctx.fillRect(p.x+p.dx,p.y+p.dy,step*.82,step*.82)}}
+ function render(){ctx.clearRect(0,0,width,height);for(const p of pixels){ctx.fillStyle=p.color;ctx.fillRect(p.x+p.dx,p.y+p.dy,p.size,p.size)}}
  function stop(){if(frame)cancelAnimationFrame(frame);frame=0;pointer=null;touchFrames=0;for(const p of pixels){p.dx=p.dy=0}render()}
  function build(){
   if(!image.naturalWidth)return;stop();width=figure.clientWidth;height=figure.clientHeight;if(!width||!height)return;
-  const ratio=Math.min(devicePixelRatio||1,1.5);canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);ctx.setTransform(ratio,0,0,ratio,0,0);
-  const cols=Math.min(86,Math.round(width/3)),rows=Math.round(cols*height/width);sample.width=cols;sample.height=rows;
+  const ratio=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);ctx.setTransform(ratio,0,0,ratio,0,0);
+  const cols=Math.min(180,Math.max(100,Math.round(width/1.8))),rows=Math.round(cols*height/width);sample.width=cols;sample.height=rows;
   // Keep head and folded arms; discard the lower jacket, preserving source alpha.
   pen.drawImage(image,0,0,image.naturalWidth,image.naturalHeight*.85,0,0,cols,rows);
   const data=pen.getImageData(0,0,cols,rows).data;step=width/cols;pixels=[];
   for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
    const i=(y*cols+x)*4;if(data[i+3]<100)continue;
-   const light=Math.pow((data[i]*.2126+data[i+1]*.7152+data[i+2]*.0722)/255,.8);
+   const light=(data[i]*.2126+data[i+1]*.7152+data[i+2]*.0722)/255;
    const rgb=[101,47,165].map((v,j)=>Math.round(v+([249,243,255][j]-v)*light));
-   pixels.push({x:x*step,y:y*step,dx:0,dy:0,color:'rgb('+rgb.join(',')+')'});
+   pixels.push({x:x*step,y:y*step,dx:0,dy:0,size:step*.94,color:'rgb('+rgb.join(',')+')'});
   }
   render();figure.classList.add('is-particles');
  }
