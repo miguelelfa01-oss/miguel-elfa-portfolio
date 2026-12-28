@@ -398,7 +398,7 @@ header .responsive-name:hover .name-tail,header .responsive-name:focus-visible .
 .projects-track .readysetday-description{grid-column:1/-1;max-width:75ch;padding:0}
 .projects-track .readysetday-description p{font-size:13px;line-height:1.7;margin:0;color:var(--muted)}
 html[data-project-gallery=horizontal] .projects-pin{position:sticky;top:var(--gallery-inset,80px);height:calc(100svh - var(--gallery-inset,80px));display:flex;flex-direction:column;padding:20px var(--page-gutter) 16px;overflow:hidden}
-html[data-project-gallery=horizontal] .projects-viewport{flex:1;min-height:0;overflow:clip}
+html[data-project-gallery=horizontal] .projects-viewport{flex:1;min-height:0;overflow:clip;margin-inline:calc(-1 * var(--page-gutter));padding-inline:var(--page-gutter)}
 html[data-project-gallery=horizontal] .projects-track{display:flex;gap:32px;height:100%;will-change:transform}
 html[data-project-gallery=horizontal] .project-slide{flex:0 0 var(--project-width,86%);width:var(--project-width,86%)}
 @media(min-width:640px) and (max-width:900px){.projects-track .project-slide{grid-template-columns:minmax(0,1fr) 144px;gap:14px}
@@ -528,12 +528,12 @@ body.quote-entering .hero-copy{animation-play-state:paused}
 .contact-layout .contact-visual em{padding-left:.2em}
 .contact-copy h2{font-size:2.75rem}}
 @media(prefers-reduced-motion:reduce){.hero-copy{animation:none!important}}
-.opening.hero-intro{grid-template-columns:minmax(0,1fr);min-height:72svh;padding-block:64px}
+.opening.hero-intro{grid-template-columns:minmax(0,1fr);min-height:72svh;padding-block:64px 104px}
 .hero-intro .hero-copy{max-width:68rem}
 .hero-intro h1.hero-name{font-size:clamp(3rem,7.5vw,7rem)}
 .hero-intro .hero-summary{max-width:42ch}
 .hero-intro .hero-context{max-width:52ch}
-@media(max-width:760px){.opening.hero-intro{min-height:65svh;padding-block:40px}
+@media(max-width:760px){.opening.hero-intro{min-height:65svh;padding-block:40px 64px}
 .hero-intro h1.hero-name{font-size:clamp(2.5rem,9.5vw,4.5rem)}}
 .opening.hero-intro{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:4vw}
 .hero-intro h1.hero-name{font-size:clamp(3rem,6.4vw,6.5rem)}
@@ -708,3 +708,46 @@ html[data-project-gallery=horizontal] .project-media img{max-height:min(42svh,36
 /* Lenis owns smoothing while active; native fallback retains its existing behavior. */
 html.lenis{scroll-behavior:auto!important}
 .quote-entry.is-paused *{animation-play-state:paused!important}
+
+/* All project showcases: interface and decisions first; quiet stack below, without a divider. */
+.projects-track .project-showcase{grid-template-columns:minmax(0,1.95fr) minmax(280px,1fr);gap:18px 32px}
+.projects-track .project-showcase .readysetday-heading{gap:16px 24px;flex-wrap:nowrap}
+.projects-track .project-showcase .project-title-group{min-width:0}
+.projects-track .project-showcase .readysetday-heading h3{font-size:clamp(2rem,3.5vw,3rem);margin-bottom:7px}
+.projects-track .project-showcase .project-purpose{margin:0;color:var(--muted);font:400 .875rem/1.5 Manrope,sans-serif}
+.projects-track .project-showcase .readysetday-heading>.project-try{background:var(--blue);color:var(--bg);padding:12px 18px;min-height:46px;gap:20px;border:0;border-radius:4px;text-decoration:none;font-weight:700;text-shadow:none;flex-shrink:0}
+.projects-track .project-showcase .readysetday-heading>.project-try:hover{background:var(--accent-hover);color:var(--bg);text-shadow:none}
+.projects-track .project-showcase .project-context{display:contents}
+.projects-track .project-showcase .project-story{grid-column:2;grid-row:2;gap:16px}
+.projects-track .project-showcase .project-story strong{color:var(--accent-soft);font-size:.75rem;margin-bottom:5px}
+.projects-track .project-showcase .project-story p{font-size:.8125rem;line-height:1.6}
+.projects-track .project-showcase .project-story p:first-child{color:var(--text)}
+.projects-track .project-showcase>.project-categories{grid-column:1/-1;grid-template-columns:.9fr .9fr .95fr 1.2fr 1.6fr;gap:16px;margin:0;padding:4px 0 0;border:0;background:none}
+.projects-track .project-showcase>.project-categories>div{padding:0;border:0;border-radius:0;background:none;grid-column:auto}
+.projects-track .project-showcase>.project-categories dt{font-size:.6875rem;letter-spacing:0;line-height:1.4;margin-bottom:5px}
+.projects-track .project-showcase>.project-categories dd{font-size:.8125rem;line-height:1.5;font-weight:500}
+@media(min-width:640px) and (max-width:900px){.projects-track .project-showcase{grid-template-columns:minmax(0,1.5fr) minmax(240px,1fr);gap:14px 24px}.projects-track .project-showcase .project-story{gap:10px}.projects-track .project-showcase>.project-categories{gap:12px}}
+@media(min-width:640px) and (max-height:650px){.projects-track .project-showcase{gap:10px 24px}.projects-track .project-showcase .readysetday-heading h3{font-size:2rem;margin-bottom:4px}.projects-track .project-showcase .project-purpose{font-size:.75rem}.projects-track .project-showcase .project-media{width:min(100%,calc((100svh - 375px)*2.4))}.projects-track .project-showcase .project-story{gap:8px}.projects-track .project-showcase .project-story p{font-size:.75rem;line-height:1.45}.projects-track .project-showcase .project-story strong{font-size:.6875rem;margin-bottom:3px}.projects-track .project-showcase>.project-categories{padding-top:0;gap:12px}.projects-track .project-showcase>.project-categories dt{margin-bottom:3px}}
+@media(max-width:639px){.projects-track .project-showcase{grid-template-columns:1fr;gap:24px}.projects-track .project-showcase .readysetday-heading{flex-wrap:wrap;gap:16px}.projects-track .project-showcase .readysetday-heading h3{font-size:2.375rem}.projects-track .project-showcase .project-purpose{max-width:31ch}.projects-track .project-showcase .project-story{grid-column:1;grid-row:auto;gap:20px}.projects-track .project-showcase .project-story p{font-size:.9375rem;line-height:1.6}.projects-track .project-showcase .project-story strong{font-size:.8125rem}.projects-track .project-showcase>.project-categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}.projects-track .project-showcase>.project-categories>div:last-child{grid-column:1/-1}.projects-track .project-showcase>.project-categories dt{font-size:.75rem}.projects-track .project-showcase>.project-categories dd{font-size:.875rem}}
+
+/* Exploration feedback: quick, interruptible, and attached to the control. */
+.project-navigation button,.preview-switch button{position:relative;border-bottom-color:transparent!important}
+.project-navigation button:after,.preview-switch button:after{content:'';position:absolute;inset:auto 0 -2px;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform 180ms cubic-bezier(.16,1,.3,1);pointer-events:none}
+.project-navigation button[aria-pressed=true]:after,.preview-switch button[aria-pressed=true]:after{transform:scaleX(1)}
+.project-navigation:has(:focus-visible) button:after,.preview-switch:has(:focus-visible) button:after{transition:none}
+.projects-gallery .project-media figure>a{overflow:hidden;isolation:isolate}
+.projects-gallery .project-media img{transition:transform 240ms cubic-bezier(.16,1,.3,1)}
+.projects-gallery .project-media figure>a:before{content:'View screenshot ↗';position:absolute;right:10px;bottom:10px;z-index:2;padding:7px 10px;background:var(--bg);color:var(--text);border-radius:3px;font:500 .75rem/1.4 Manrope,sans-serif;opacity:0;transform:translateY(4px);transition:opacity 140ms cubic-bezier(.16,1,.3,1),transform 180ms cubic-bezier(.16,1,.3,1);pointer-events:none}
+.projects-gallery .project-media figure>a:focus-visible:before{opacity:1;transform:none;transition:none}
+.projects-gallery .project-media figure>a:focus-visible img{transition:none}
+.projects-gallery .project-try:focus-visible>span{transform:none;transition:none}
+@media(hover:hover) and (pointer:fine){.projects-gallery .project-media figure>a:hover img{transform:scale(1.015)}.projects-gallery .project-media figure>a:hover:before{opacity:1;transform:none}.projects-gallery .project-try:active{transform:translateY(1px)}}
+@media(prefers-reduced-motion:reduce){.project-navigation button:after,.preview-switch button:after,.projects-gallery .project-media img,.projects-gallery .project-media figure>a:before{transition:none}.projects-gallery .project-media figure>a:hover img,.projects-gallery .project-media figure>a:before,.projects-gallery .project-try:active{transform:none}}
+
+/* Process feedback is attached to the selected step, with no automatic cycling. */
+.projects-track .project-showcase .project-story strong:not(:first-child){display:inline;font:inherit;color:inherit;margin:0}
+.compact-process .process-dot{transition:transform 160ms cubic-bezier(.16,1,.3,1)}
+@media(hover:hover) and (pointer:fine){.compact-process .process-route button:hover .process-dot{transform:scale(1.3)}}
+.compact-process .process-route button:focus-visible .process-dot{transform:none;transition:none}
+@media(max-width:760px){.compact-process .process-board .process-board-detail{min-height:4.8em}}
+@media(prefers-reduced-motion:reduce){.compact-process .process-dot{transition:none;transform:none!important}}
