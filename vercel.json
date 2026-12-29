@@ -1,5 +1,37 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "git": {
+    "deploymentEnabled": {
+      "security/portfolio-hardening": false
+    }
+  },
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'sha256-/WX4n0Wy2BvEgJu+KuNC+u9Q7gaUN8fnfbw3M9ywFLU=' 'sha256-5eQiQ0HjeLWplVvFkhu8DLCiEU8Px/sbvfGgU5HxHkQ=' 'sha256-8feae4O42JIRybPDThQxC8JYNm7zj1FqqgMenuiZbng=' 'sha256-E2+cZmcuq1Nykc9fmBM4zz69np7FHZM9Ya/W8oZrn7g=' 'sha256-GOa1W+F+r4J7z4RnkDtTJZLtZlaesjtVu1lm/SPCPUY=' 'sha256-MoatEMkqbRM9AJe/uPDUeu/5o0DvF1iONBwpw6+mxmk=' 'sha256-OBTN3RiyCV4Bq7dFqZ5a2pAXjnCcCYeTJMO2I/LYKeo=' 'sha256-dP5qZUeCN74gcXMLBA63qoubgbUzjvHYgB1LAuiBgE0=' 'sha256-ntYgKh8L7ceBdnn9OnmF4aumImFc50WrB6j7Wpx011E=' 'sha256-yYnyPudzbxh+1FrgyGiMTJEJ2ubNRvR0dmyIeznKyUI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; media-src 'self' blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    }
+  ]
 }
