@@ -44,11 +44,10 @@ def script_hashes():
 
 
 def csp():
-    # Source Trail currently supports pasted HTTPS chart images. Remove https:
-    # from img-src after its privacy-hardened static export is integrated.
+    # Reviewed charts use inline raster data/blob URLs or explicit external links.
     return '; '.join([
         "default-src 'self'", "script-src 'self' " + ' '.join(script_hashes()),
-        "style-src 'self' 'unsafe-inline'", "img-src 'self' data: blob: https:",
+        "style-src 'self' 'unsafe-inline'", "img-src 'self' data: blob:",
         "font-src 'self'", "media-src 'self' blob:", "connect-src 'self'",
         "worker-src 'self' blob:", "manifest-src 'self'", "frame-src 'none'",
         "object-src 'none'", "base-uri 'self'", "frame-ancestors 'none'", "form-action 'self'",

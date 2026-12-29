@@ -24,7 +24,7 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == '/__local-csp-test':
-            body = b'<html><script>window.unapprovedScriptRan = true</script><p>Test</p></html>'
+            body = b'<html><script>window.unapprovedScriptRan = true</script><img src=https://example.invalid/csp-test.png><p>Test</p></html>'
             self.send_response(200)
             self.send_header('Content-Type', 'text/html; charset=utf-8')
             self.send_header('Content-Length', str(len(body)))
@@ -65,9 +65,15 @@ def check():
                 page.close()
                 print(f'{width}x{height}: portfolio links and Source Trail sample passed with enforced CSP')
             page = browser.new_page()
+            external_failures = []
+            external_responses = []
+            page.on('requestfailed', lambda req: external_failures.append(req.failure) if req.url.startswith('https://example.invalid') else None)
+            page.on('response', lambda res: external_responses.append(res.status) if res.url.startswith('https://example.invalid') else None)
             page.goto(url + '/__local-csp-test')
+            assert not external_responses, external_responses
+            assert external_failures and any('csp' in str(reason).lower() for reason in external_failures), external_failures
             assert page.evaluate('window.unapprovedScriptRan === undefined')
-            print('Unknown inline script blocked by actual Chromium CSP enforcement')
+            print('Unknown inline script and remote image request blocked by actual Chromium CSP enforcement')
             browser.close()
     finally:
         server.shutdown()
